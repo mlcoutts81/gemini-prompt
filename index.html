@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini in Education: Starting Guide for Teachers & Learners</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gemini-gradient {
+            background: linear-gradient(135deg, #4285F4 0%, #9b51e0 50%, #ea4335 100%);
+        }
+        .gemini-border {
+            border-image: linear-gradient(135deg, #4285F4, #9b51e0, #ea4335) 1;
+        }
+        .tab-active {
+            border-bottom-color: #9b51e0;
+            color: #9b51e0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+    <!-- Header / Hero Section -->
+    <header class="gemini-gradient text-white py-16 px-4 relative overflow-hidden shadow-lg">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-slate-900 to-slate-950"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <span class="bg-white/20 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block">Google Workspace for Education</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">Gemini Starter Guide</h1>
+            <p class="text-lg md:text-xl max-w-3xl font-light opacity-90">
+                Empower your classroom with secure generative AI. Designed for educators to personalize learning, generate high-impact resources, and co-create with students safely.
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigation / Layout Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 flex space-x-8 overflow-x-auto">
+            <button onclick="switchTab('playbook')" id="btn-playbook" class="tab-btn py-4 font-semibold text-sm border-b-2 border-transparent hover:text-purple-600 transition-all flex items-center gap-2 tab-active text-purple-600">
+                Playbook & AI 101
+            </button>
+            <button onclick="switchTab('builder')" id="btn-builder" class="tab-btn py-4 font-semibold text-sm border-b-2 border-transparent hover:text-purple-600 transition-all flex items-center gap-2 text-slate-500">
+                Interactive Prompt Builder
+            </button>
+            <button onclick="switchTab('teacher')" id="btn-teacher" class="tab-btn py-4 font-semibold text-sm border-b-2 border-transparent hover:text-purple-600 transition-all flex items-center gap-2 text-slate-500">
+                Teacher Prompt Library
+            </button>
+            <button onclick="switchTab('student')" id="btn-student" class="tab-btn py-4 font-semibold text-sm border-b-2 border-transparent hover:text-purple-600 transition-all flex items-center gap-2 text-slate-500">
+                Appropriate Use for Learners
+            </button>
+            <button onclick="switchTab('multimedia')" id="btn-multimedia" class="tab-btn py-4 font-semibold text-sm border-b-2 border-transparent hover:text-purple-600 transition-all flex items-center gap-2 text-slate-500">
+                Visual & Media Prompts
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- TAB 1: PLAYBOOK & AI 101 -->
+        <section id="tab-playbook" class="tab-content space-y-12">
+            <!-- Quick Cards: 5 Safety Rules -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-base">🛡️</span>
+                    5 Essential Rules of Thumb for Education
+                </h2>
+                <div class="grid md:grid-cols-5 gap-6">
+                    <div class="p-4 bg-blue-50/50 rounded-xl space-y-2 border border-blue-50">
+                        <span class="text-xl">🤖</span>
+                        <h3 class="font-bold text-slate-800 text-sm">AI is a Machine</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">It picks up language patterns but does not think, feel, or truly understand context like a human.</p>
+                    </div>
+                    <div class="p-4 bg-purple-50/50 rounded-xl space-y-2 border border-purple-50">
+                        <span class="text-xl">💡</span>
+                        <h3 class="font-bold text-slate-800 text-sm">Assist & Inspire</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Use AI to reduce admin overhead, brainstorm lesson plans, or quickly draft base resources.</p>
+                    </div>
+                    <div class="p-4 bg-yellow-50/50 rounded-xl space-y-2 border border-yellow-50">
+                        <span class="text-xl">⚠️</span>
+                        <h3 class="font-bold text-slate-800 text-sm">AI Makes Mistakes</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">It can hallucinate. Rephrase prompts and cross-reference outputs before classroom use.</p>
+                    </div>
+                    <div class="p-4 bg-green-50/50 rounded-xl space-y-2 border border-green-50">
+                        <span class="text-xl">🧐</span>
+                        <h3 class="font-bold text-slate-800 text-sm">Critically Evaluate</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Always review fact-based answers. Double check with built-in search tools.</p>
+                    </div>
+                    <div class="p-4 bg-red-50/50 rounded-xl space-y-2 border border-red-50">
+                        <span class="text-xl">🔒</span>
+                        <h3 class="font-bold text-slate-800 text-sm">Keep Data Private</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Workspace Education accounts feature added data protection: your chats stay private.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gemini Workspace Ecosystem -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- How to prompt -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-4 text-slate-900 flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-base">✏️</span>
+                            The Anatomy of a Great Prompt
+                        </h2>
+                        <p class="text-sm text-slate-600 mb-6">Writing high-quality prompts is a core digital literacy skill. Use these four building blocks for high-quality, targeted outputs.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-700 font-bold text-xs px-2.5 py-1 rounded">1. Persona</span>
+                                <p class="text-xs text-slate-600 pt-0.5"><strong class="text-slate-800">Who is Gemini?</strong> e.g., "Act as a differentiated learning support teacher..."</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-700 font-bold text-xs px-2.5 py-1 rounded">2. Context</span>
+                                <p class="text-xs text-slate-600 pt-0.5"><strong class="text-slate-800">What's the background?</strong> e.g., "I am planning an introductory cell biology lesson for 6th grade."</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-700 font-bold text-xs px-2.5 py-1 rounded">3. Objective</span>
+                                <p class="text-xs text-slate-600 pt-0.5"><strong class="text-slate-800">What's the goal?</strong> e.g., "Generate a collection of 3 engaging real-world analogies to explain cellular organelles."</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-700 font-bold text-xs px-2.5 py-1 rounded">4. Format</span>
+                                <p class="text-xs text-slate-600 pt-0.5"><strong class="text-slate-800">How should it look?</strong> e.g., "Present this as a simple table with Analogy, Organelle, and Classroom Activity."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-100">
+                        <span class="text-xs font-semibold text-purple-600 block mb-2">Pro-Tip for Educators:</span>
+                        <p class="text-xs text-slate-500">Provide concrete student work examples directly inside your chat window to generate targeted, constructive draft rubrics and personalized feedback templates.</p>
+                    </div>
+                </div>
+
+                <!-- Custom Gems & Integration -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                    <h2 class="text-2xl font-bold mb-4 text-slate-900 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center text-base">💎</span>
+                        Custom "Gems" for Educators
+                    </h2>
+                    <p class="text-sm text-slate-600 mb-6">Build custom AI experts by saving instructions. Here are three powerful pre-designed setups to try in your workspace.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">🌱 The Socratic Learning Coach</h3>
+                            <p class="text-xs text-slate-600">Instructions: "Act as an supportive, non-evaluative tutor. Guide students step-by-step through solving problems without revealing answers directly. Prompt with questions, clarify misconceptions, and offer positive reinforcement."</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">🌎 Language scaffold & Translator</h3>
+                            <p class="text-xs text-slate-600">Instructions: "Act as an expert ESOL specialist. Rewrite complex K12 classroom assignments to match a student's specific English level, while strictly preserving scientific and historical vocabulary keywords."</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">🎮 Gamification Architect</h3>
+                            <p class="text-xs text-slate-600">Instructions: "Convert traditional K12 study outlines into quick-burst, 10-minute classroom team games utilizing physical cards, peer-to-peer trivia, or role-playing setups."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 2: INTERACTIVE PROMPT BUILDER -->
+        <section id="tab-builder" class="tab-content hidden space-y-8">
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold mb-2 text-slate-900">Custom Prompt Generator</h2>
+                <p class="text-slate-600 text-sm mb-6">Select your options below to assemble a highly targeted, pedagogically sound classroom prompt.</p>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Persona</label>
+                        <select id="b-persona" onchange="buildPrompt()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 font-medium focus:ring-2 focus:ring-purple-200 focus:border-purple-600 outline-none">
+                            <option value="Instructional Coach">Instructional Coach</option>
+                            <option value="Inclusion Specialist">Inclusion Specialist</option>
+                            <option value="Middle School Teacher">Middle School Teacher</option>
+                            <option value="Senior High Humanities Lead">Senior High Humanities Lead</option>
+                            <option value="Socratic Tutor">Socratic Tutor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Target Grade / Level</label>
+                        <select id="b-level" onchange="buildPrompt()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 font-medium focus:ring-2 focus:ring-purple-200 focus:border-purple-600 outline-none">
+                            <option value="Primary School (Ages 7-10)">Primary School (Ages 7-10)</option>
+                            <option value="Middle School (Ages 11-13)">Middle School (Ages 11-13)</option>
+                            <option value="High School (Ages 14-18)">High School (Ages 14-18)</option>
+                            <option value="Differentiated Learner Group">Differentiated Learner Group</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Goal / Task</label>
+                        <select id="b-task" onchange="buildPrompt()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 font-medium focus:ring-2 focus:ring-purple-200 focus:border-purple-600 outline-none">
+                            <option value="Create a set of tiered, leveled assignments">Leveled Assignments</option>
+                            <option value="Brainstorm three high-engagement lesson hooks">Lesson Hooks</option>
+                            <option value="Design an alternative assessment rubric focusing on student choice">Student Choice Rubric</option>
+                            <option value="Convert a long reading into a choice-board activity">Choice-Board Activities</option>
+                            <option value="Write scaffolding strategies for different learning styles">Differentiation Scaffolds</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Subject / Topic</label>
+                        <input id="b-topic" type="text" value="Water Conservation" oninput="buildPrompt()" placeholder="e.g., Photosynthesis" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700 font-medium focus:ring-2 focus:ring-purple-200 focus:border-purple-600 outline-none">
+                    </div>
+                </div>
+
+                <!-- Generated Prompt Output -->
+                <div class="bg-slate-950 text-slate-200 rounded-xl p-6 relative">
+                    <span class="absolute top-3 right-3 text-xs text-slate-500 uppercase tracking-widest font-mono">Output Prompt</span>
+                    <p id="generated-prompt" class="font-mono text-sm leading-relaxed whitespace-pre-wrap mt-2 select-all pr-12">
+                        <!-- Filled by JS -->
+                    </p>
+                    <button onclick="copyGeneratedPrompt()" class="mt-4 px-4 py-2 bg-purple-600 hover:bg-purple-500 transition-all text-white font-bold text-xs rounded-lg flex items-center gap-1.5 shadow-sm">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 3: TEACHER PROMPT LIBRARY -->
+        <section id="tab-teacher" class="tab-content hidden space-y-6">
+            <!-- Search & Filters -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Teacher Resource Engine</h2>
+                    <p class="text-slate-600 text-sm">Actionable base-prompts to scaffold, differentiate, and create choice boards in minutes.</p>
+                </div>
+                <div class="w-full md:w-64">
+                    <input id="search-teacher" type="text" onkeyup="filterTeacherPrompts()" placeholder="Search teacher prompts..." class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-purple-200 outline-none">
+                </div>
+            </div>
+
+            <!-- Prompts Grid -->
+            <div id="teacher-prompts-grid" class="grid md:grid-cols-2 gap-6">
+                
+                <!-- Prompt Card 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between" data-search="leveled reading tier science history grade text">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-blue-100 text-blue-700 font-bold text-xs px-2 py-1 rounded-full">Differentiation</span>
+                            <span class="text-xs text-slate-400">Resource Design</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Multi-Level Text Architect</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Act as an experienced K12 inclusion specialist. Differentiate this [Insert Topic/Subject] textbook passage into three versions:
+1. Version A: Lexile level ~600-800 for emergent readers (simplified sentence structures, bold vocabulary keywords with built-in context clues).
+2. Version B: Lexile level ~800-1000 (grade level, active voice, standard curriculum benchmark).
+3. Version C: Lexile level ~1000-1200 for advanced learners (integrates challenging conceptual questions and academic critiques).
+Keep essential scientific vocabulary uniform across all levels. Here is the source text: [Insert source text]"
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Prompt Card 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between" data-search="choice board task menu intelligence visual oral student option">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-purple-100 text-purple-700 font-bold text-xs px-2 py-1 rounded-full">Personalization</span>
+                            <span class="text-xs text-slate-400">Student Autonomy</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Learner Choice-Board Designer</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Act as an expert instructional designer. Generate a 3x3 Choice Board (Grid) designed for [Specify Grade Level] students to demonstrate their understanding of [Specify Topic, e.g., the local water cycle]. Organize choices by modalities:
+- Column 1: Verbal & Linguistic Tasks (e.g., writing a script or travel narrative)
+- Column 2: Logical, Spatial, & Artistic Tasks (e.g., drawing structural flowcharts)
+- Column 3: Interactive & Multimedia Tasks (e.g., designing podcast outlines)
+Each cell should include a brief objective, key vocabulary requirements, and a clear assessment checkpoint."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Prompt Card 3 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between" data-search="rubric standard check criteria alternative assessment score">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-green-100 text-green-700 font-bold text-xs px-2 py-1 rounded-full">Assessment</span>
+                            <span class="text-xs text-slate-400">Classroom Management</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Standards-Aligned Rubric Generator</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Act as a curriculum supervisor. Design a comprehensive rubric with a 4-point scale (Emerging, Developing, Proficient, Exemplary) to grade student projects about [Specify Topic, e.g., Newton's Laws of Motion]. Ensure the rubrics focus heavily on evidence, critical analysis, and vocabulary accuracy. Output as an organized table with explicit, actionable descriptors for each level, ensuring students know exactly how to demonstrate 'Exemplary' performance."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Prompt Card 4 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between" data-search="feedback draft writing constructive comment editing grade">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-yellow-100 text-yellow-700 font-bold text-xs px-2 py-1 rounded-full">Formative</span>
+                            <span class="text-xs text-slate-400">Support Engine</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Formative Feedback Co-Pilot</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Act as an encouraging, expert writing coach. Review this draft of a [Specify Grade Level, e.g., 9th-grade historical essay] about [Topic] and draft three actionable comments. 
+Comment 1: Highlight a specific structural strength (such as their thesis statement or argument structure).
+Comment 2: Identify an opportunity to weave in stronger evidence.
+Comment 3: Propose a targeted guiding question to prompt deeper student analysis.
+Keep your feedback developmental, constructive, and supportive. [Insert Student Essay Here]"
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 4: APPROPRIATE USE FOR LEARNERS -->
+        <section id="tab-student" class="tab-content hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Student Appropriate-Use Prompt Cards</h2>
+                    <p class="text-slate-600 text-sm">Prompts teachers can explicitly share with students to teach ethical, active, and Socratic use of generative AI.</p>
+                </div>
+                <div class="w-full md:w-64">
+                    <input id="search-student" type="text" onkeyup="filterStudentPrompts()" placeholder="Search student prompts..." class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-purple-200 outline-none">
+                </div>
+            </div>
+
+            <div id="student-prompts-grid" class="grid md:grid-cols-2 gap-6">
+                <!-- Student Card 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between" data-search="coach tutor step-by-step logic study math problem">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-indigo-100 text-indigo-700 font-bold text-xs px-2 py-1 rounded-full">Guided Learning</span>
+                            <span class="text-xs text-slate-400">Socratic Tutor</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Step-by-Step Study Guide</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Act as a supportive, Socratic tutor. Help me understand how to solve [Insert Subject/Topic, e.g., equations with fractions]. Do not tell me the final answers directly. Instead, break the process down and explain the very first step. Ask me a quick question to make sure I understand before we move to step two. Let's work together!"
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Student Card 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between" data-search="analogy simple explain science math abstract concept">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-purple-100 text-purple-700 font-bold text-xs px-2 py-1 rounded-full">Explain Simply</span>
+                            <span class="text-xs text-slate-400">Conceptual Helper</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Analogy Machine</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"I am trying to learn about [Concept/Topic] in my class. Explain how this concept works using a fun, simple analogy (like sports, cooking, or gaming) that makes it easy to understand. Keep the explanation short, and highlight 3 core vocabulary terms I need to know for my assessment."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Student Card 3 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between" data-search="quiz practice exam flashcard vocabulary question review">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-teal-100 text-teal-700 font-bold text-xs px-2 py-1 rounded-full">Retrieval Practice</span>
+                            <span class="text-xs text-slate-400">Practice Tool</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Interactive Quiz & Review</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Quiz me on [Insert Topic, e.g., World War I alliances]. Provide exactly one multiple-choice question at a time. After I respond, tell me if I was correct or incorrect, provide a brief, helpful explanation, and then give me the next question. Give me a total of 5 questions, and summarize my performance at the end with areas I should review."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Student Card 4 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between" data-search="debate counter argument essay critical logic bias">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-orange-100 text-orange-700 font-bold text-xs px-2 py-1 rounded-full">Critical Analysis</span>
+                            <span class="text-xs text-slate-400">Logic Check</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Friendly Devil's Advocate</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Here is my thesis statement for an argumentative essay: '[Insert Student Thesis, e.g., Space exploration funding should be doubled]'. Act as a friendly, neutral peer. Highlight 2 common counterarguments, challenge my assumptions, and ask me 2 questions to help me write a balanced essay."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 5: MULTIMEDIA & VISUAL PROMPTS -->
+        <section id="tab-multimedia" class="tab-content hidden space-y-6">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-900">Multimedia & Creative Prompt Lab</h2>
+                <p class="text-slate-600 text-sm">Create visual posters, interactive infographics, technical schematics, or video design guides directly from Gemini.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Visual Card 1: Water Cycle -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-blue-100 text-blue-700 font-bold text-xs px-2 py-1 rounded-full">Elementary Science</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">Leveled Water Cycle Infographic</h4>
+                        <p class="text-xs text-slate-600 font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Create an infographic detailing how the water cycle works. Focus the detail at young, primary school learners. Give the image a charming, hand-crafted classroom poster aesthetic with vibrant, warm colors, simple pathways, and eye-catching illustrated details for evaporation, condensation, and precipitation."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Visual Card 2: F1 Technical Illustration -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-red-100 text-red-700 font-bold text-xs px-2 py-1 rounded-full">Engineering / Design</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">Exploded Technical Diagram</h4>
+                        <p class="text-xs text-slate-600 font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"A highly detailed, exploded-view isometric technical illustration of the current generation F1 car, styled like a workshop blueprint. The entire car is deconstructed: front wing assembly, survival cell, hybrid engine unit, and rear suspension system. Clean vector line-art, plain white background, subtle drop shadows, thin black outlines, and neat labels. Maximize structural clarity."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Visual Card 3: Chalkboard Train Animation -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-green-100 text-green-700 font-bold text-xs px-2 py-1 rounded-full">Creative Writing Hook</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">Magic Chalkboard Animation Hook</h4>
+                        <p class="text-xs text-slate-600 font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Generate a cinematic 3D video sequence: A classroom chalkboard where a hand completes drawing a rough, textured white chalk sketch of a small historical steam train with rising smoke. At that final touch, the chalk lines glow, shimmer, and seamlessly transform into a fully detailed 3D color model that bursts from the board into the real world, circling the classroom playfully in soft, warm lighting."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Visual Card 4: Historical Infographic -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-purple-100 text-purple-700 font-bold text-xs px-2 py-1 rounded-full">Humanities Poster</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">Apollo 11 Visual Infographic</h4>
+                        <p class="text-xs text-slate-600 font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Create a portrait infographic detailing the Apollo 11 moon mission. Structure it like an eye-catching classroom wall poster. Use soft hand-drawn styles to show the Saturn V stages, the landing sequence, activities on the lunar surface, and simple cutaways of the Lunar Module (LM). Keep the design visually cohesive with clear, minimalist labeling."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Visual Card 5: Local Geography Map -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-yellow-100 text-yellow-700 font-bold text-xs px-2 py-1 rounded-full">Geography</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">Water-Color Regional Maps</h4>
+                        <p class="text-xs text-slate-600 font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Generate a stylized map of Scotland in a soft, elegant watercolor style, featuring its key geographical regions and Highlands. Draw and label historical castles (Edinburgh Castle, Stirling Castle) and regional names in structured hand-written calligraphic script. Set against an off-white textured paper background."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+
+                <!-- Visual Card 6: Interactive App UI Mockup -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-slate-100 text-slate-700 font-bold text-xs px-2 py-1 rounded-full">Computer Science</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-2">App UI Mockup Design Starter</h4>
+                        <p class="text-xs text-slate-600 font-mono bg-slate-50 p-3 rounded-lg border border-slate-100 mb-4 select-all">
+"Create a futuristic, translucent app interface mockup. A hand is holding a phone-sized acrylic card. The display shows a minimalist social profile UI with beautiful pink, violet, and neon blue glowing margins. The dark background is blurred, drawing direct focus to the UI elements to teach visual UX/UI design patterns."
+                        </p>
+                    </div>
+                    <button onclick="copyPromptText(this)" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1">
+                        <span>📋</span> Copy Prompt
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4 mt-16 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="space-y-1 text-center md:text-left">
+                <span class="text-white font-bold text-lg">Gemini for Education Playbook</span>
+                <p class="text-xs">Secure, private, and creative workspace learning strategies.</p>
+            </div>
+            <div class="flex gap-4 text-xs font-semibold">
+                <a href="https://gemini.google.com" target="_blank" class="hover:text-white transition-all">Gemini App</a>
+                <span>•</span>
+                <a href="https://edu.google.com" target="_blank" class="hover:text-white transition-all">Google for Education</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Switch Tabs Functionality
+        function switchTab(tabId) {
+            // Hide all tab content
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show target content
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Deactivate all navigation buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active', 'text-purple-600');
+                btn.classList.add('text-slate-500');
+            });
+            // Activate corresponding button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('tab-active', 'text-purple-600');
+            activeBtn.classList.remove('text-slate-500');
+        }
+
+        // Live Prompt Assembly
+        function buildPrompt() {
+            const persona = document.getElementById('b-persona').value;
+            const level = document.getElementById('b-level').value;
+            const task = document.getElementById('b-task').value;
+            const topic = document.getElementById('b-topic').value || 'Water Conservation';
+
+            const prompt = `"Act as a creative ${persona} supporting ${level} learners. I want you to assist me with my next classroom objective. 
+
+Your task is to: ${task} on the topic of "${topic}".
+
+Ensure the final resources emphasize student personalization, support different learning styles, incorporate clear academic language, and provide distinct choices to increase engagement. Present this in a structured, cleanly formatted markdown guide ready for my immediate evaluation."`;
+
+            document.getElementById('generated-prompt').textContent = prompt;
+        }
+
+        // Copy Constructed Prompt
+        function copyGeneratedPrompt() {
+            const textToCopy = document.getElementById('generated-prompt').textContent;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('Custom prompt successfully copied!');
+            });
+        }
+
+        // General Prompt Copy Functionality
+        function copyPromptText(button) {
+            const promptText = button.previousElementSibling.querySelector('p').textContent.trim();
+            navigator.clipboard.writeText(promptText).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<span>✅</span> Copied!';
+                button.classList.add('bg-green-100', 'text-green-800');
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('bg-green-100', 'text-green-800');
+                }, 1500);
+            });
+        }
+
+        // Client-side prompt searching / filtering
+        function filterTeacherPrompts() {
+            const query = document.getElementById('search-teacher').value.toLowerCase();
+            const cards = document.querySelectorAll('#teacher-prompts-grid > div');
+            cards.forEach(card => {
+                const searchTags = card.getAttribute('data-search').toLowerCase();
+                const textContent = card.textContent.toLowerCase();
+                if (searchTags.includes(query) || textContent.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterStudentPrompts() {
+            const query = document.getElementById('search-student').value.toLowerCase();
+            const cards = document.querySelectorAll('#student-prompts-grid > div');
+            cards.forEach(card => {
+                const searchTags = card.getAttribute('data-search').toLowerCase();
+                const textContent = card.textContent.toLowerCase();
+                if (searchTags.includes(query) || textContent.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize Prompt Builder State
+        window.onload = function() {
+            buildPrompt();
+        };
+    </script>
+</body>
+</html>
